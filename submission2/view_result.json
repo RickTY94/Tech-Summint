@@ -1,0 +1,12 @@
+[
+  {"subscriber_id":"SUB-0000893","churn_risk_score":0.95,"clv_at_risk_usd":2580.73,"risk_band":"critical","churn_reason":"service","plan_type":"mobile","home_metro":"Columbus","action_status":"open","applied_offer":null},
+  {"subscriber_id":"SUB-0000634","churn_risk_score":0.95,"clv_at_risk_usd":2578.91,"risk_band":"critical","churn_reason":"service","plan_type":"mobile","home_metro":"Cleveland","action_status":"open","applied_offer":null},
+  {"subscriber_id":"SUB-0003964","churn_risk_score":0.95,"clv_at_risk_usd":2556.11,"risk_band":"critical","churn_reason":"service","plan_type":"broadband","home_metro":"Columbus","action_status":"open","applied_offer":null},
+  {"subscriber_id":"SUB-0005518","churn_risk_score":0.95,"clv_at_risk_usd":2507.32,"risk_band":"critical","churn_reason":"service","plan_type":"broadband","home_metro":"Cleveland","action_status":"open","applied_offer":null},
+  {"subscriber_id":"SUB-0003483","churn_risk_score":0.95,"clv_at_risk_usd":2404.72,"risk_band":"critical","churn_reason":"service","plan_type":"bundle","home_metro":"Cleveland","action_status":"open","applied_offer":null},
+  {"subscriber_id":"SUB-0004223","churn_risk_score":0.95,"clv_at_risk_usd":2372.80,"risk_band":"critical","churn_reason":"service","plan_type":"mobile","home_metro":"Columbus","action_status":"open","applied_offer":null},
+  {"subscriber_id":"SUB-0004445","churn_risk_score":0.95,"clv_at_risk_usd":2342.47,"risk_band":"critical","churn_reason":"service","plan_type":"mobile","home_metro":"Cleveland","action_status":"open","applied_offer":null},
+  {"subscriber_id":"SUB-0005555","churn_risk_score":0.95,"clv_at_risk_usd":2335.40,"risk_band":"critical","churn_reason":"service","plan_type":"broadband","home_metro":"Columbus","action_status":"open","applied_offer":null},
+  {"subscriber_id":"SUB-0004704","churn_risk_score":0.95,"clv_at_risk_usd":2190.40,"risk_band":"critical","churn_reason":"service","plan_type":"mobile","home_metro":"Cleveland","action_status":"open","applied_offer":null},
+  {"subscriber_id":"SUB-0000214","churn_risk_score":0.84,"clv_at_risk_usd":2323.84,"risk_band":"critical","churn_reason":"service","plan_type":"broadband","home_metro":"Columbus","action_status":"approved","applied_offer":"retention_offer"}
+]

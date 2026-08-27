@@ -1,0 +1,32 @@
+{
+  "table": "app.subscriber_position",
+  "database": "databricks_postgres",
+  "lakebase_project": "streamline-telco",
+  "description": "Synced read-only mirror of gold_subscriber_position. 40,000 subscribers with risk scores, geo, service history. The Care Desk queue + map read from this.",
+  "row_count": 40000,
+  "hero_subscriber": {
+    "subscriber_id": "SUB-0000214",
+    "plan_type": "broadband",
+    "tenure_months": 60,
+    "monthly_arpu_usd": 115.27,
+    "service_node_id": "NODE-OHIO-14",
+    "home_metro": "Columbus",
+    "sub_lat": 39.93,
+    "sub_lng": -82.96,
+    "service_summary": "broadband plan, 60 months tenure, node NODE-OHIO-14. Recent outage on their node and a billing dispute; open ticket, elevated churn risk.",
+    "churn_risk_score": 0.84,
+    "churn_reason": "service",
+    "open_ticket_count": 1,
+    "has_open_outage": false,
+    "has_open_billing": true,
+    "churn_signal_score": 0.1,
+    "clv_at_risk_usd": 2323.84,
+    "risk_band": "critical"
+  },
+  "related_tables": [
+    {"name": "app.open_atrisk", "rows": 55, "description": "At-risk subscribers + candidate offers"},
+    {"name": "app.retention_recommendations", "rows": 0, "description": "ML model ranked offers (trainee builds this)"},
+    {"name": "app.offers", "rows": 5, "description": "Retention offer catalog"},
+    {"name": "app.v_care_queue", "type": "VIEW", "description": "Layer 1 ranked queue joining position + actions"}
+  ]
+}
