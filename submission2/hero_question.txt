@@ -1,0 +1,40 @@
+HERO QUESTION
+=============
+Look up subscriber SUB-0000214. They're on NODE-OHIO-14 with a service-related churn risk of 0.84 and $2,323 CLV at risk. What's driving the risk, what retention offer should we use, and draft me a summary memo I can send to the retention team for approval.
+
+DECISION CHAIN — LINKED RECORD IDS
+===================================
+The hero question triggers a four-step decision chain. Each step links to a record
+in the submission exports:
+
+1. SURFACE  (Visualize)
+   Table:  app.subscriber_position
+   Record: subscriber_id = SUB-0000214
+   File:   state_table.json → hero_subscriber
+   View:   app.v_care_queue → view_result.json row 10 (action_status = 'approved')
+
+2. PRESCRIBE  (Assist — explanation)
+   Input:  find_atrisk_subscriber(SUB-0000214) → rank_offers(SUB-0000214)
+   File:   assist_log.jsonl → line 1 (type=explanation)
+   Output: Bill credit recommended (predicted retained CLV $2,323, net $2,273)
+
+3. WHAT-IF  (Assist — scenario)
+   Input:  rank_offers(SUB-0000214) comparing bill_credit vs plan_upgrade_discount
+   File:   assist_log.jsonl → line 2 (type=what_if)
+   Output: Bill credit wins by $213 net value over plan upgrade
+
+4. APPROVE + ACT  (Act — writeback)
+   Table:  app.care_actions
+   Record: id = ef1de9d2-3043-44c3-8e03-a3bb0b5df352
+   File:   writeback_table.json → row 1
+   Status: approved by rae.nakamura@streamline.com
+   Audit:  [{at: 2026-08-26T10:00Z, by: system, event: created},
+            {at: 2026-08-26T10:05Z, by: rae.nakamura@streamline.com, event: approved}]
+
+5. CLOSED LOOP  (Visualize — confirmed)
+   View:   app.v_care_queue
+   Record: SUB-0000214 → action_status = 'approved', applied_offer = 'retention_offer'
+   File:   view_result.json → row 10
+
+MEMO
+   File:   drafted_sample.md
