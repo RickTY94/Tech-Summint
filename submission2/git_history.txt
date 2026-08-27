@@ -1,6 +1,7 @@
 $ git log --graph --oneline --decorate --all
 
-* 7bbebfe (HEAD -> build-2-app, origin/build-2-app) Layer 3 — Act: writeback to Lakebase + closed-loop verification
+* 08a1893 (HEAD -> build-2-app, origin/build-2-app) Add git_history.txt — layer-by-layer commit log for Build 2 submission
+* 7bbebfe Layer 3 — Act: writeback to Lakebase + closed-loop verification
 * 77322a0 Layer 2 — Assist: explanation + what-if + auto-drafted memo
 * 9c2eea1 Layer 1 — Visualize: live ranked care queue + analytics charts
 * f4890f3 (origin/main, origin/build-2-dev, origin/HEAD, main, build-2-dev, add-project-files) Add app project scaffolding and update README
