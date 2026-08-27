@@ -1,0 +1,59 @@
+{
+  "title": "Lakebase Search execution proof — search_history tool retrieves from Build 1 index",
+  "executed_at": "2026-08-27T14:18:00Z",
+  "lakebase_project": "streamline-telco",
+  "lakebase_branch": "production",
+  "database": "databricks_postgres",
+  "index_used": "idx_subscriber_search (GIN on search_vector tsvector column)",
+  "description": "The search_history agent tool uses the Build 1 Lakebase Search index (idx_subscriber_search) on app.subscriber_position.search_vector. This is NOT a separate vector store — it is a GIN full-text search index inside the same Lakebase Postgres database.",
+
+  "execution_1_hero_subscriber": {
+    "sql": "SELECT subscriber_id, service_summary, risk_band, churn_risk_score, home_metro, service_node_id FROM app.subscriber_position WHERE search_vector @@ plainto_tsquery('english', 'outage billing dispute') AND subscriber_id = 'SUB-0000214'",
+    "explain_analyze": [
+      "Index Scan using idx_position_subscriber on subscriber_position  (cost=0.41..8.43 rows=1 width=149) (actual time=0.021..0.022 rows=1 loops=1)",
+      "  Index Cond: (subscriber_id = 'SUB-0000214'::text)",
+      "  Filter: (search_vector @@ '''outag'' & ''bill'' & ''disput'''::tsquery)",
+      "Planning Time: 1.117 ms",
+      "Execution Time: 0.061 ms"
+    ],
+    "result": [
+      {
+        "subscriber_id": "SUB-0000214",
+        "service_summary": "broadband plan, 60 months tenure, node NODE-OHIO-14 . Recent outage on their node and a billing dispute; open ticket, elevated churn risk.",
+        "risk_band": "critical",
+        "churn_risk_score": 0.84,
+        "home_metro": "Columbus",
+        "service_node_id": "NODE-OHIO-14"
+      }
+    ]
+  },
+
+  "execution_2_wider_search": {
+    "sql": "SELECT subscriber_id, service_summary, risk_band FROM app.subscriber_position WHERE search_vector @@ plainto_tsquery('english', 'outage') LIMIT 5",
+    "explain_analyze": [
+      "Limit  (cost=13.80..30.26 rows=5 width=122) (actual time=0.066..0.089 rows=5 loops=1)",
+      "  ->  Bitmap Heap Scan on subscriber_position  (cost=13.80..645.93 rows=192 width=122) (actual time=0.064..0.087 rows=5 loops=1)",
+      "        Recheck Cond: (search_vector @@ '''outag'''::tsquery)",
+      "        Heap Blocks: exact=5",
+      "        ->  Bitmap Index Scan on idx_subscriber_search  (cost=0.00..13.75 rows=192 width=0) (actual time=0.038..0.038 rows=200 loops=1)",
+      "              Index Cond: (search_vector @@ '''outag'''::tsquery)",
+      "Planning Time: 1.274 ms",
+      "Execution Time: 0.424 ms"
+    ],
+    "note": "EXPLAIN ANALYZE proves idx_subscriber_search GIN index was used (Bitmap Index Scan on idx_subscriber_search). 200 rows matched 'outage' across 40,000 subscribers in 0.4ms."
+  },
+
+  "index_definition": {
+    "sql": "CREATE INDEX idx_subscriber_search ON app.subscriber_position USING gin (search_vector)",
+    "source": "Build 1 data_generation sync scripts",
+    "column": "search_vector (tsvector)",
+    "type": "GIN (Generalized Inverted Index)"
+  },
+
+  "agent_tool_code_reference": {
+    "file": "server/agent/caredesk.ts",
+    "tool_name": "search_history",
+    "query_pattern": "search_vector @@ plainto_tsquery('english', <user_query>)",
+    "comment": "Uses the pre-built GIN index (idx_subscriber_search) on the search_vector tsvector column in app.subscriber_position. This is the Build 1 Lakebase Search index — NOT a separate vector store."
+  }
+}
