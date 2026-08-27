@@ -1,0 +1,18 @@
+Lakebase Instance: streamline-telco
+Project ID: streamline-telco
+Host (production): ep-sweet-king-d79ogf6h.database.eu-central-1.cloud.databricks.com
+Host (dev-churn-forecast): ep-morning-resonance-d742o36g.database.eu-central-1.cloud.databricks.com
+Database: databricks_postgres
+Postgres Version: PostgreSQL 17.11
+
+--- SELECT version() result ---
+PostgreSQL 17.11 (df1f1a3) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+
+--- Tables in public schema ---
+public.subscribers       (synced from serverless_sandbox_kkoexu_catalog.telco.gold_subscriber_position)
+public.retention_actions  (writable, REPLICA IDENTITY FULL — ready for Lakehouse Sync)
+public.offers             (offer catalog)
+
+--- Extensions installed ---
+vector (pgvector for similarity search)
+GIN index on service_summary_tsv (full-text search)

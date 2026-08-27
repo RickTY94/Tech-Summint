@@ -1,0 +1,17 @@
+Natural-language question: Which subscribers have been affected by an outage and have a billing dispute?
+
+Lakebase Search query (full-text search using GIN index on service_summary):
+
+SELECT subscriber_id, plan_type, service_node_id, churn_risk_score, risk_band,
+       ts_rank(service_summary_tsv, query) AS relevance,
+       service_summary
+FROM public.subscribers, to_tsquery('english', 'outage & billing & dispute') AS query
+WHERE service_summary_tsv @@ query
+ORDER BY ts_rank(service_summary_tsv, query) DESC, churn_risk_score DESC
+LIMIT 10;
+
+Search infrastructure:
+- Column: service_summary (TEXT)
+- Generated column: service_summary_tsv (tsvector, STORED, generated from to_tsvector('english', service_summary))
+- Index: idx_subscribers_search USING GIN (service_summary_tsv)
+- Extension: pgvector also installed for future vector similarity search

@@ -1,0 +1,30 @@
+Development Branch: dev-churn-forecast
+Source: projects/streamline-telco/branches/production
+Full Path: projects/streamline-telco/branches/dev-churn-forecast
+Endpoint: ep-morning-resonance-d742o36g.database.eu-central-1.cloud.databricks.com
+Database: databricks_postgres
+
+--- Changes Made on Branch ---
+
+1. SCHEMA MIGRATION: Added priority_score column
+   ALTER TABLE public.subscribers ADD COLUMN priority_score DOUBLE PRECISION;
+
+2. DATA SEED: Seeded 5 subscribers (hero SUB-0000214 + 3 critical + 1 healthy)
+   INSERT INTO public.subscribers (...) VALUES (...)
+
+3. COMPUTED VALUES: Populated priority_score = churn_risk_score * clv_at_risk_usd / 1000.0
+   UPDATE public.subscribers SET priority_score = churn_risk_score * clv_at_risk_usd / 1000.0;
+
+4. VALIDATION: Verified top-priority subscribers on dev branch:
+   SUB-0000893  priority=2.45  (churn=0.95, CLV=$2580.73)
+   SUB-0003964  priority=2.43  (churn=0.95, CLV=$2556.11)
+   SUB-0000214  priority=1.95  (churn=0.84, CLV=$2323.84)  <- hero subscriber
+
+5. PROMOTED TO PRODUCTION:
+   Same DDL + UPDATE applied to production branch.
+   ALTER TABLE public.subscribers ADD COLUMN priority_score DOUBLE PRECISION;
+   UPDATE public.subscribers SET priority_score = churn_risk_score * clv_at_risk_usd / 1000.0;
+
+--- Use Case ---
+priority_score combines churn risk with CLV to rank which subscribers the care team should call first.
+Higher score = higher urgency (both likely to churn AND high value).

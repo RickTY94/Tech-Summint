@@ -1,0 +1,24 @@
+# Lakebase project branch history (equivalent to git log --graph --oneline --decorate --all)
+# Lakebase uses copy-on-write branching, not git — this documents the branch topology.
+
+* production (main)
+|   - Created: 2026-08-27T10:25:46Z
+|   - Tables: public.subscribers (synced from UC), public.retention_actions (writable), public.offers
+|   - Extensions: pgvector
+|   - Indexes: GIN on service_summary_tsv (full-text search)
+|   - Schema changes promoted from dev:
+|     - ALTER TABLE public.subscribers ADD COLUMN priority_score DOUBLE PRECISION
+|     - UPDATE subscribers SET priority_score = churn_risk_score * clv_at_risk_usd / 1000.0
+|
+|\  branch: dev-churn-forecast (off production)
+| * dev-churn-forecast
+|   - Created from: production (copy-on-write)
+|   - Endpoint: ep-morning-resonance-d742o36g.database.eu-central-1.cloud.databricks.com
+|   - Changes:
+|     1. ALTER TABLE public.subscribers ADD COLUMN priority_score DOUBLE PRECISION
+|     2. INSERT subscribers (seed data: 5 key subscribers)
+|     3. UPDATE subscribers SET priority_score = churn_risk_score * clv_at_risk_usd / 1000.0
+|   - Validation: Verified priority_score ranking (SUB-0000893 > SUB-0003964 > SUB-0000214)
+|   - Promoted: DDL + DML applied to production
+|/
+*

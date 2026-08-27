@@ -1,0 +1,32 @@
+{
+  "short_description": "Streamline Telco \u2014 a broadband + mobile carrier's churn-save-on-the-call rescue. A network outage colliding with billing friction pushed a cluster of subscribers into elevated churn risk, faster than the nightly report could surface. A care-agent app reads governed subscriber data at low latency, a retention recommendation ranks the offer (plan-upgrade discount / bill credit / device upgrade) per at-risk subscriber, and a care lead approves \u2014 turning governed lakehouse data into an on-call action at full contact-center concurrency, with the assistant's AI spend capped and predictable per call.",
+  "capabilities": {
+    "buildable": [
+      "synthetic-data-gen",
+      "sdp",
+      "metric-views",
+      "aibi-dashboards",
+      "genie",
+      "databricks-apps",
+      "lakebase"
+    ],
+    "optional": [
+      "ml-training-serving"
+    ],
+    "talking_track": [
+      "lakeflow-connect",
+      "unity-catalog",
+      "ai-gateway",
+      "genie-one",
+      "genie-code"
+    ]
+  },
+  "created_resources": {
+    "pipeline_id": "59d3780a-d36e-4144-8a28-6994b003f572",
+    "dashboard_id": "01f1a1fe7a51121b8caad7937515903e",
+    "genie_space_id": "01f1a1ffc12714a9951535c376e1de4c",
+    "lakebase_project_id": "streamline-telco",
+    "lakebase_endpoint_host": "ep-sweet-king-d79ogf6h.database.eu-central-1.cloud.databricks.com",
+    "app_name": "streamline-care-desk"
+  }
+}

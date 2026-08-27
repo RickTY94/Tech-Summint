@@ -1,0 +1,1 @@
+Which subscribers on the outage node NODE-OHIO-14 have the highest churn risk, and what retention offer should we make them?
