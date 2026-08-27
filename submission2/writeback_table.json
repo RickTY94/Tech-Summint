@@ -1,0 +1,26 @@
+{
+  "table": "app.care_actions",
+  "database": "databricks_postgres",
+  "lakebase_project": "streamline-telco",
+  "lakebase_branch": "production",
+  "description": "Layer 3 (Act) writeback table. The ONLY table the app writes. Records approved retention actions with audit trail. Append-only.",
+  "columns": [
+    {"name": "id", "type": "UUID", "pk": true},
+    {"name": "subscriber_id", "type": "TEXT"},
+    {"name": "action_type", "type": "TEXT"},
+    {"name": "offer_id", "type": "TEXT"},
+    {"name": "approved_by", "type": "TEXT"},
+    {"name": "status", "type": "TEXT", "values": ["pending", "approved", "executed", "declined"]},
+    {"name": "notes", "type": "TEXT"},
+    {"name": "audit_trail", "type": "JSONB"},
+    {"name": "created_at", "type": "TIMESTAMPTZ"},
+    {"name": "updated_at", "type": "TIMESTAMPTZ"}
+  ],
+  "rows": [
+    {"id": "ef1de9d2-3043-44c3-8e03-a3bb0b5df352", "subscriber_id": "SUB-0000214", "action_type": "retention_offer", "offer_id": "OFFER-001", "approved_by": "rae.nakamura@streamline.com", "status": "approved", "notes": "Bill credit approved for hero subscriber - outage + billing dispute on NODE-OHIO-14", "audit_trail": [{"at": "2026-08-26T10:00:00Z", "by": "system", "event": "created"}, {"at": "2026-08-26T10:05:00Z", "by": "rae.nakamura@streamline.com", "event": "approved"}], "created_at": "2026-08-27T11:15:14.641Z"},
+    {"id": "83d03c07-d4e4-47a2-8fb0-8c975e3171ff", "subscriber_id": "SUB-0000523", "action_type": "retention_offer", "offer_id": "OFFER-001", "approved_by": "rae.nakamura@streamline.com", "status": "approved", "notes": "Bill credit for outage-affected subscriber on NODE-OH-14", "audit_trail": [{"at": "2026-08-26T10:10:00Z", "by": "system", "event": "created"}, {"at": "2026-08-26T10:12:00Z", "by": "rae.nakamura@streamline.com", "event": "approved"}], "created_at": "2026-08-27T11:15:14.641Z"},
+    {"id": "74c8217a-d2fe-4d1f-87f5-0d9d3e192d01", "subscriber_id": "SUB-0000486", "action_type": "retention_offer", "offer_id": "OFFER-002", "approved_by": null, "status": "pending", "notes": "High-value credit pending approval for critical-risk subscriber", "audit_trail": [{"at": "2026-08-27T09:00:00Z", "by": "system", "event": "created"}], "created_at": "2026-08-27T11:15:14.641Z"},
+    {"id": "ddda507f-c907-4125-8a6d-15b8e892ddbd", "subscriber_id": "SUB-0000967", "action_type": "retention_offer", "offer_id": "OFFER-001", "approved_by": null, "status": "pending", "notes": "Notebook execution evidence", "audit_trail": [], "created_at": "2026-08-27T12:15:24.050Z"},
+    {"id": "dfe44bcc-7ea3-4782-bff8-9d9d171f3cd0", "subscriber_id": "SUB-TEST-EVIDENCE", "action_type": "retention_offer", "offer_id": "OFFER-001", "approved_by": null, "status": "pending", "notes": "Write test for execution evidence", "audit_trail": [], "created_at": "2026-08-27T12:29:52.547Z"}
+  ]
+}
